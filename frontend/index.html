@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <span class="header-logo">🤖</span>
+    <span class="header-title">AI Agent</span>
+    <span class="header-subtitle">
+      <span class="status-dot"></span>
+      Think → Act → Observe → Loop
+    </span>
+  </header>
+
+  <!-- Main layout -->
+  <div class="app-body">
+
+    <!-- Left: Tools Panel -->
+    <aside class="tools-panel">
+      <div class="panel-header">🔧 Available Tools</div>
+      <div class="tools-list" id="toolsList">
+        <div style="color:#8891b0;font-size:12px;padding:12px;">Loading tools...</div>
+      </div>
+    </aside>
+
+    <!-- Center: Chat -->
+    <main class="chat-panel">
+      <div class="messages" id="messages"></div>
+
+      <div class="input-area">
+        <div class="input-row">
+          <textarea
+            id="input"
+            class="input-box"
+            placeholder="Ask me anything... I'll use tools to figure it out"
+            rows="1"
+          ></textarea>
+          <button id="sendBtn" class="send-btn" title="Send (Enter)">↑</button>
+        </div>
+        <div class="input-actions">
+          <button class="quick-btn"
+            data-prompt="What is the square root of 1764? Is that number divisible by 7?">
+            Math puzzle
+          </button>
+          <button class="quick-btn"
+            data-prompt="What is a transformer in AI? Calculate how many parameters GPT-3 has if each layer has 96 attention heads × 128 head dimension × 96 layers × 4 matrices.">
+            AI + Math
+          </button>
+          <button class="quick-btn"
+            data-prompt="Write Python code to find all prime numbers up to 100 using the Sieve of Eratosthenes, then run it.">
+            Python code
+          </button>
+          <button class="quick-btn"
+            data-prompt="Save a note called 'my_goal' with 'Learn AI Agents'. Then recall it. Then tell me today's date and calculate days until Jan 1, 2026.">
+            Notes + Time
+          </button>
+          <button class="quick-btn"
+            data-prompt="I run 5 miles every day. How far is that in km? And how many km will I run in a year?">
+            Unit convert
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right: Thought Trace -->
+    <aside class="trace-panel">
+      <div class="panel-header">💭 Agent Thought Trace</div>
+      <div class="trace-log" id="traceLog">
+        <div class="trace-empty">
+          Agent's step-by-step reasoning will appear here as it works through your question.
+        </div>
+      </div>
+      <button class="clear-btn" id="clearBtn">🗑 Clear conversation</button>
+    </aside>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
